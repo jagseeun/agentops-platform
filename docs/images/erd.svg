@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="title desc">
+  <title id="title">AgentOps Platform entity relationship diagram</title>
+  <desc id="desc">Database relationships between workspaces, agents, workflows, workflow steps, runs, events, model calls, audit logs, data sources, and document chunks.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#667085"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#101828" flood-opacity="0.09"/>
+    </filter>
+    <style>
+      .title { font: 700 34px Inter, Segoe UI, sans-serif; fill: #101828; }
+      .subtitle { font: 400 16px Inter, Segoe UI, sans-serif; fill: #667085; }
+      .table-title { font: 700 17px Inter, Segoe UI, sans-serif; fill: #FFFFFF; }
+      .field { font: 500 13px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #344054; }
+      .key { font-weight: 700; fill: #175CD3; }
+      .relation { stroke: #667085; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .relation-label { font: 600 12px Inter, Segoe UI, sans-serif; fill: #475467; }
+    </style>
+  </defs>
+  <rect width="1600" height="1050" fill="#F8FAFC"/>
+  <text x="60" y="58" class="title">AgentOps Platform ERD</text>
+  <text x="60" y="87" class="subtitle">Core tenant, workflow, execution, observability, and ingestion tables</text>
+
+  <!-- Workspace -->
+  <g filter="url(#shadow)">
+    <rect x="650" y="120" width="300" height="150" rx="8" fill="#FFFFFF" stroke="#2E90FA"/>
+    <path d="M658 120 H942 Q950 120 950 128 V162 H650 V128 Q650 120 658 120" fill="#2E90FA"/>
+    <text x="674" y="148" class="table-title">workspaces</text>
+    <text x="674" y="190" class="field key">PK  id</text>
+    <text x="674" y="216" class="field">    name · slug (unique)</text>
+    <text x="674" y="242" class="field">    status · created_at</text>
+  </g>
+
+  <!-- Agents -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="330" width="300" height="176" rx="8" fill="#FFFFFF" stroke="#12B76A"/>
+    <path d="M78 330 H362 Q370 330 370 338 V372 H70 V338 Q70 330 78 330" fill="#12B76A"/>
+    <text x="94" y="358" class="table-title">agents</text>
+    <text x="94" y="400" class="field key">PK  id</text>
+    <text x="94" y="426" class="field key">FK  workspace_id</text>
+    <text x="94" y="452" class="field">    name · version</text>
+    <text x="94" y="478" class="field">    status · description</text>
+  </g>
+
+  <!-- Workflows -->
+  <g filter="url(#shadow)">
+    <rect x="430" y="330" width="300" height="150" rx="8" fill="#FFFFFF" stroke="#7F56D9"/>
+    <path d="M438 330 H722 Q730 330 730 338 V372 H430 V338 Q430 330 438 330" fill="#7F56D9"/>
+    <text x="454" y="358" class="table-title">workflows</text>
+    <text x="454" y="400" class="field key">PK  id</text>
+    <text x="454" y="426" class="field key">FK  workspace_id</text>
+    <text x="454" y="452" class="field">    name · status · created_at</text>
+  </g>
+
+  <!-- Runs -->
+  <g filter="url(#shadow)">
+    <rect x="870" y="330" width="320" height="228" rx="8" fill="#FFFFFF" stroke="#F79009"/>
+    <path d="M878 330 H1182 Q1190 330 1190 338 V372 H870 V338 Q870 330 878 330" fill="#F79009"/>
+    <text x="894" y="358" class="table-title">runs</text>
+    <text x="894" y="400" class="field key">PK  id</text>
+    <text x="894" y="426" class="field key">FK  workflow_id · workspace_id</text>
+    <text x="894" y="452" class="field">    status · retry_count</text>
+    <text x="894" y="478" class="field">    input_payload · output_payload</text>
+    <text x="894" y="504" class="field">    error_message</text>
+    <text x="894" y="530" class="field">    started_at · finished_at</text>
+  </g>
+
+  <!-- Audit -->
+  <g filter="url(#shadow)">
+    <rect x="1250" y="330" width="290" height="202" rx="8" fill="#FFFFFF" stroke="#0BA5EC"/>
+    <path d="M1258 330 H1532 Q1540 330 1540 338 V372 H1250 V338 Q1250 330 1258 330" fill="#0BA5EC"/>
+    <text x="1274" y="358" class="table-title">audit_logs</text>
+    <text x="1274" y="400" class="field key">PK  id</text>
+    <text x="1274" y="426" class="field key">FK  workspace_id</text>
+    <text x="1274" y="452" class="field">    actor_user_id · action</text>
+    <text x="1274" y="478" class="field">    resource_type · resource_id</text>
+    <text x="1274" y="504" class="field">    metadata · created_at</text>
+  </g>
+
+  <!-- Workflow steps -->
+  <g filter="url(#shadow)">
+    <rect x="250" y="620" width="320" height="176" rx="8" fill="#FFFFFF" stroke="#7F56D9"/>
+    <path d="M258 620 H562 Q570 620 570 628 V662 H250 V628 Q250 620 258 620" fill="#7F56D9"/>
+    <text x="274" y="648" class="table-title">workflow_steps</text>
+    <text x="274" y="690" class="field key">PK  id</text>
+    <text x="274" y="716" class="field key">FK  workflow_id · agent_id</text>
+    <text x="274" y="742" class="field">    step_order · input_mapping</text>
+    <text x="274" y="768" class="field">    created_at</text>
+  </g>
+
+  <!-- Run events -->
+  <g filter="url(#shadow)">
+    <rect x="650" y="650" width="300" height="202" rx="8" fill="#FFFFFF" stroke="#EE46BC"/>
+    <path d="M658 650 H942 Q950 650 950 658 V692 H650 V658 Q650 650 658 650" fill="#EE46BC"/>
+    <text x="674" y="678" class="table-title">run_events</text>
+    <text x="674" y="720" class="field key">PK  id</text>
+    <text x="674" y="746" class="field key">FK  workspace_id · run_id</text>
+    <text x="674" y="772" class="field">    event_type · message</text>
+    <text x="674" y="798" class="field">    metadata · created_at</text>
+  </g>
+
+  <!-- Model calls -->
+  <g filter="url(#shadow)">
+    <rect x="1010" y="650" width="330" height="228" rx="8" fill="#FFFFFF" stroke="#F4B740"/>
+    <path d="M1018 650 H1332 Q1340 650 1340 658 V692 H1010 V658 Q1010 650 1018 650" fill="#F4B740"/>
+    <text x="1034" y="678" class="table-title">model_calls</text>
+    <text x="1034" y="720" class="field key">PK  id</text>
+    <text x="1034" y="746" class="field key">FK  workspace_id · run_id?</text>
+    <text x="1034" y="772" class="field">    provider · model_name · status</text>
+    <text x="1034" y="798" class="field">    prompt_tokens · completion_tokens</text>
+    <text x="1034" y="824" class="field">    latency_ms · estimated_cost</text>
+    <text x="1034" y="850" class="field">    error_message · created_at</text>
+  </g>
+
+  <!-- Data sources -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="860" width="300" height="150" rx="8" fill="#FFFFFF" stroke="#14B8A6"/>
+    <path d="M78 860 H362 Q370 860 370 868 V902 H70 V868 Q70 860 78 860" fill="#14B8A6"/>
+    <text x="94" y="888" class="table-title">data_sources</text>
+    <text x="94" y="930" class="field key">PK  id</text>
+    <text x="94" y="956" class="field key">FK  workspace_id</text>
+    <text x="94" y="982" class="field">    name · status · error_message</text>
+  </g>
+
+  <!-- Document chunks -->
+  <g filter="url(#shadow)">
+    <rect x="430" y="860" width="340" height="150" rx="8" fill="#FFFFFF" stroke="#14B8A6"/>
+    <path d="M438 860 H762 Q770 860 770 868 V902 H430 V868 Q430 860 438 860" fill="#14B8A6"/>
+    <text x="454" y="888" class="table-title">document_chunks</text>
+    <text x="454" y="930" class="field key">PK  id</text>
+    <text x="454" y="956" class="field key">FK  data_source_id · workspace_id</text>
+    <text x="454" y="982" class="field">    chunk_index · content · token_estimate</text>
+  </g>
+
+  <!-- Relationships -->
+  <path d="M690 270 C600 290 280 280 220 330" class="relation"/>
+  <text x="390" y="292" class="relation-label">1 : N</text>
+  <path d="M760 270 C700 300 620 305 580 330" class="relation"/>
+  <text x="670" y="301" class="relation-label">1 : N</text>
+  <path d="M850 270 C900 300 980 305 1030 330" class="relation"/>
+  <text x="928" y="300" class="relation-label">1 : N</text>
+  <path d="M930 220 C1190 220 1370 260 1390 330" class="relation"/>
+  <text x="1195" y="244" class="relation-label">1 : N</text>
+  <path d="M580 480 C560 560 480 580 430 620" class="relation"/>
+  <text x="510" y="568" class="relation-label">1 : N</text>
+  <path d="M220 506 C220 570 320 590 370 620" class="relation"/>
+  <text x="238" y="570" class="relation-label">1 : N</text>
+  <path d="M1010 558 C940 610 850 620 800 650" class="relation"/>
+  <text x="900" y="616" class="relation-label">1 : N</text>
+  <path d="M1090 558 C1120 600 1160 610 1170 650" class="relation"/>
+  <text x="1138" y="606" class="relation-label">1 : N</text>
+  <path d="M650 220 C440 220 30 240 30 720 C30 810 160 820 220 860" class="relation"/>
+  <text x="42" y="742" class="relation-label">1 : N</text>
+  <path d="M370 935 H430" class="relation"/>
+  <text x="386" y="922" class="relation-label">1 : N</text>
+
+  <rect x="1060" y="942" width="470" height="58" rx="8" fill="#EAECF0"/>
+  <text x="1082" y="966" class="field key">PK</text>
+  <text x="1114" y="966" class="field">primary key</text>
+  <text x="1240" y="966" class="field key">FK</text>
+  <text x="1272" y="966" class="field">foreign key</text>
+  <text x="1082" y="988" class="field">? = nullable relationship</text>
+</svg>

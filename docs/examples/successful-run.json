@@ -1,0 +1,52 @@
+{
+  "run": {
+    "id": 42,
+    "workspace_id": 7,
+    "workflow_id": 12,
+    "status": "completed",
+    "input_payload": {
+      "prompt": "Summarize the incident report"
+    },
+    "output_payload": null,
+    "error_message": null,
+    "retry_count": 0,
+    "created_at": "2026-10-02T09:30:00Z",
+    "started_at": "2026-10-02T09:30:01Z",
+    "finished_at": "2026-10-02T09:30:02Z"
+  },
+  "timeline": [
+    {
+      "event_type": "run_started",
+      "message": "Run started",
+      "metadata": null,
+      "created_at": "2026-10-02T09:30:01Z"
+    },
+    {
+      "event_type": "step_started",
+      "message": "Step 1 started",
+      "metadata": {
+        "step_id": 31,
+        "agent_id": 18
+      },
+      "created_at": "2026-10-02T09:30:01Z"
+    },
+    {
+      "event_type": "run_completed",
+      "message": "Run completed",
+      "metadata": null,
+      "created_at": "2026-10-02T09:30:02Z"
+    }
+  ],
+  "model_calls": [
+    {
+      "provider": "fake",
+      "model_name": "fake-model",
+      "prompt_tokens": 5,
+      "completion_tokens": 5,
+      "latency_ms": 18,
+      "estimated_cost": "0.000000",
+      "status": "success",
+      "error_message": null
+    }
+  ]
+}

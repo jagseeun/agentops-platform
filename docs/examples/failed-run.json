@@ -1,0 +1,63 @@
+{
+  "run": {
+    "id": 43,
+    "workspace_id": 7,
+    "workflow_id": 12,
+    "status": "failed",
+    "input_payload": {
+      "prompt": "please SECRET_FAIL"
+    },
+    "output_payload": null,
+    "error_message": "provider failed with api_key=sk-***123",
+    "retry_count": 0,
+    "created_at": "2026-10-02T09:35:00Z",
+    "started_at": "2026-10-02T09:35:01Z",
+    "finished_at": "2026-10-02T09:35:01Z"
+  },
+  "timeline": [
+    {
+      "event_type": "run_started",
+      "message": "Run started",
+      "metadata": null,
+      "created_at": "2026-10-02T09:35:01Z"
+    },
+    {
+      "event_type": "step_started",
+      "message": "Step 1 started",
+      "metadata": {
+        "step_id": 31,
+        "agent_id": 18
+      },
+      "created_at": "2026-10-02T09:35:01Z"
+    },
+    {
+      "event_type": "model_call_failed",
+      "message": "provider failed with api_key=sk-***123",
+      "metadata": {
+        "step_id": 31,
+        "agent_id": 18
+      },
+      "created_at": "2026-10-02T09:35:01Z"
+    },
+    {
+      "event_type": "run_failed",
+      "message": "Run failed",
+      "metadata": {
+        "error_message": "provider failed with api_key=sk-***123"
+      },
+      "created_at": "2026-10-02T09:35:01Z"
+    }
+  ],
+  "model_calls": [
+    {
+      "provider": "fake",
+      "model_name": "fake-model",
+      "prompt_tokens": 2,
+      "completion_tokens": 0,
+      "latency_ms": 1,
+      "estimated_cost": "0.000000",
+      "status": "failed",
+      "error_message": "provider failed with api_key=sk-***123"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">AgentOps Platform request and run architecture</title>
+  <desc id="desc">A request enters FastAPI, creates a queued run in PostgreSQL, is delivered through Redis to a Celery worker, calls the model gateway, and records ModelCall and RunEvent data.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#344054"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#101828" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      .title { font: 700 34px Inter, Segoe UI, sans-serif; fill: #101828; }
+      .subtitle { font: 400 17px Inter, Segoe UI, sans-serif; fill: #667085; }
+      .box-title { font: 700 19px Inter, Segoe UI, sans-serif; fill: #101828; }
+      .box-copy { font: 400 14px Inter, Segoe UI, sans-serif; fill: #475467; }
+      .label { font: 600 13px Inter, Segoe UI, sans-serif; fill: #344054; }
+      .small { font: 500 12px Inter, Segoe UI, sans-serif; fill: #667085; }
+      .arrow { stroke: #344054; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 6; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+  <text x="70" y="62" class="title">AgentOps Request &amp; Run Flow</text>
+  <text x="70" y="91" class="subtitle">Fast API response, asynchronous execution, and an auditable event trail</text>
+
+  <rect x="70" y="138" width="190" height="100" rx="8" fill="#FFFFFF" stroke="#98A2B3" filter="url(#shadow)"/>
+  <circle cx="106" cy="174" r="16" fill="#E0F2FE"/>
+  <path d="M99 174h14M106 167v14" stroke="#0284C7" stroke-width="2"/>
+  <text x="132" y="179" class="box-title">Client</text>
+  <text x="94" y="211" class="box-copy">REST request + auth headers</text>
+
+  <rect x="350" y="128" width="230" height="120" rx="8" fill="#ECFDF3" stroke="#12B76A" filter="url(#shadow)"/>
+  <text x="378" y="167" class="box-title">FastAPI API</text>
+  <text x="378" y="194" class="box-copy">Validate workspace and role</text>
+  <text x="378" y="218" class="box-copy">Create Run as <tspan font-weight="700">queued</tspan></text>
+
+  <rect x="700" y="108" width="250" height="120" rx="8" fill="#EFF8FF" stroke="#2E90FA" filter="url(#shadow)"/>
+  <text x="728" y="147" class="box-title">PostgreSQL / Neon</text>
+  <text x="728" y="174" class="box-copy">Workspace, Workflow, Run</text>
+  <text x="728" y="198" class="box-copy">AuditLog and durable state</text>
+
+  <rect x="700" y="278" width="250" height="108" rx="8" fill="#FFF7ED" stroke="#F79009" filter="url(#shadow)"/>
+  <text x="728" y="317" class="box-title">Redis Queue</text>
+  <text x="728" y="344" class="box-copy">Celery broker stores run_id</text>
+  <text x="728" y="367" class="small">API returns without waiting</text>
+
+  <rect x="1040" y="268" width="270" height="128" rx="8" fill="#FDF2FA" stroke="#EE46BC" filter="url(#shadow)"/>
+  <text x="1068" y="307" class="box-title">Celery Worker</text>
+  <text x="1068" y="334" class="box-copy">Atomically claim queued Run</text>
+  <text x="1068" y="358" class="box-copy">queued → running</text>
+  <text x="1068" y="381" class="small">Duplicate delivery is ignored safely</text>
+
+  <path d="M260 188 H350" class="arrow"/>
+  <text x="286" y="176" class="label">HTTP</text>
+  <path d="M580 166 H700" class="arrow"/>
+  <text x="604" y="153" class="label">persist</text>
+  <path d="M580 218 C630 218 640 332 700 332" class="arrow"/>
+  <text x="606" y="280" class="label">delay(run_id)</text>
+  <path d="M950 332 H1040" class="arrow"/>
+  <text x="972" y="319" class="label">consume</text>
+  <path d="M1175 268 C1175 184 1010 168 950 168" class="arrow dashed"/>
+  <text x="1042" y="162" class="label">atomic claim</text>
+
+  <rect x="330" y="474" width="250" height="112" rx="8" fill="#FFFFFF" stroke="#7F56D9" filter="url(#shadow)"/>
+  <text x="358" y="513" class="box-title">Workflow Steps</text>
+  <text x="358" y="540" class="box-copy">Ordered step execution</text>
+  <text x="358" y="564" class="small">step_started event per step</text>
+
+  <rect x="700" y="474" width="250" height="112" rx="8" fill="#FFFAEB" stroke="#F4B740" filter="url(#shadow)"/>
+  <text x="728" y="513" class="box-title">Model Gateway</text>
+  <text x="728" y="540" class="box-copy">Limit, latency, token and cost</text>
+  <text x="728" y="564" class="small">Secrets masked on failure</text>
+
+  <rect x="1070" y="474" width="220" height="112" rx="8" fill="#F0F9FF" stroke="#0BA5EC" filter="url(#shadow)"/>
+  <text x="1098" y="513" class="box-title">Model Provider</text>
+  <text x="1098" y="540" class="box-copy">Complete the prompt</text>
+  <text x="1098" y="564" class="small">Fake provider in this project</text>
+
+  <path d="M1175 396 C1175 438 455 421 455 474" class="arrow"/>
+  <text x="770" y="432" class="label">load ordered steps</text>
+  <path d="M580 530 H700" class="arrow"/>
+  <text x="611" y="517" class="label">prompt</text>
+  <path d="M950 530 H1070" class="arrow"/>
+  <text x="981" y="517" class="label">complete</text>
+
+  <rect x="260" y="680" width="280" height="120" rx="8" fill="#FFFFFF" stroke="#7F56D9" filter="url(#shadow)"/>
+  <text x="288" y="719" class="box-title">RunEvent Timeline</text>
+  <text x="288" y="746" class="box-copy">run_started · step_started</text>
+  <text x="288" y="770" class="box-copy">run_completed · run_failed</text>
+
+  <rect x="580" y="680" width="280" height="120" rx="8" fill="#FFFFFF" stroke="#F4B740" filter="url(#shadow)"/>
+  <text x="608" y="719" class="box-title">ModelCall Record</text>
+  <text x="608" y="746" class="box-copy">tokens · latency · cost · status</text>
+  <text x="608" y="770" class="box-copy">masked error message</text>
+
+  <rect x="900" y="680" width="280" height="120" rx="8" fill="#FFFFFF" stroke="#12B76A" filter="url(#shadow)"/>
+  <text x="928" y="719" class="box-title">Final Run State</text>
+  <text x="928" y="746" class="box-copy">completed or failed</text>
+  <text x="928" y="770" class="box-copy">started_at · finished_at</text>
+
+  <path d="M455 586 V680" class="arrow"/>
+  <text x="467" y="638" class="label">append events</text>
+  <path d="M825 586 C825 630 720 630 720 680" class="arrow"/>
+  <text x="743" y="638" class="label">record call</text>
+  <path d="M1175 396 C1330 500 1280 740 1180 740" class="arrow"/>
+  <text x="1205" y="642" class="label">finish</text>
+
+  <rect x="70" y="838" width="1240" height="38" rx="8" fill="#EAECF0"/>
+  <text x="94" y="863" class="label">Observability</text>
+  <text x="218" y="863" class="box-copy">X-Request-Id · structured JSON logs · Prometheus request count and duration metrics</text>
+</svg>
